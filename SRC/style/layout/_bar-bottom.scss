@@ -1,14 +1,10 @@
 .bar-bottom {
-	display: none;
+	display: flex;
+	padding: 0;
 	height: 3.3rem;
-	background-color: $c-white;
+	background-color: transparentize($c-white, 0.25);
 	font-size: $font-size-basemin;
 	color: $c-gray;
-
-	@include media-breakpoint-down(md) {
-		display: flex;
-		padding: 0;
-	}
 
 	.container {
 		display: flex;
@@ -20,28 +16,108 @@
 }
 
 .bar-bottom-l {
+	display: flex;
+	align-items: center;
+	margin-right: 1rem;
+
+	@include media-breakpoint-only(xs) {
+		margin-right: 0.5rem;
+	}
+
+	a {
+		font-family: $font-family-light;
+		font-size: 1.8rem;
+		white-space: nowrap;
+
+		@include media-breakpoint-only(xs) {
+			font-size: 1.6rem;
+		}
+
+	}
+
+	button {
+		position: relative;
+		top: -1px;
+		width: 3rem;
+		height: 2rem;
+		line-height: 2rem;
+		background: $c-gray-light;
+		border: none;
+		border-radius: 3px;
+		text-align: center;
+		margin-left: 8px;
+		font-size: 14px;
+		color: white;
+		padding: 0 !important;
+
+		&:hover {
+			background: $color-link-hover;
+		}
+
+	}
 
 }
 
-.bar-bottom-l__phone {
-	font-family: $font-family-light;
-	font-size: $font-size-basemax;
-	white-space: nowrap;
+
+
+.bar-bottom-m {
+	display: flex;
+	align-items: center;
+	margin: 0 1rem;
+
+	@include media-breakpoint-down(md) {
+		margin: 0;
+
+		span {
+			display: none;
+		}
+
+	}
+
+	i {
+		margin-right: 0.2rem;
+	}
+
+	a {
+		display: block;
+		padding: 0 1rem;
+		border-left: 1px dotted $c-gray-light;
+		color: $c-gray;
+		text-decoration: none;
+		white-space: nowrap;
+
+		@include media-breakpoint-down(md) {
+			padding: 0 0.5rem;
+		}
+
+		&:last-child {
+			border-right: 1px dotted $c-gray-light;
+		}
+
+		&:hover {
+			color: $color-link-hover
+		}
+
+	}
 
 }
-
 
 
 .bar-bottom-r {
 	display: flex;
 	flex-wrap: nowrap;
 	justify-content: flex-end;
+
 }
 
 .bar-bottom-l__socicons {
+	display: flex;
+	flex: 0 1 auto;
+	align-items: center;
+	justify-content: space-between;
 
 	a {
-		display: inline-block;
+		display: block;
 		text-decoration: none;
 		color: $c-gray-light;
 		line-height: 1;

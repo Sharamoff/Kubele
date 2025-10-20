@@ -25,24 +25,57 @@
 
 	.header-phone {
 		position: absolute;
+		display: flex;
+		align-items: center;
 		z-index: 9999;
 		bottom: 7px;
 		right: 315px;
-		color: $c-black;
-		font-size: 2.1rem;
-		text-decoration: none;
-		white-space: nowrap;
-		font-family: $font-family-light;
+
+		a {
+			display: block;
+			color: $c-black;
+			font-size: 2.1rem;
+			text-decoration: none;
+			white-space: nowrap;
+			font-family: $font-family-light;
+		}
+
+		button {
+			position: relative;
+			top: -1px;
+			width: 3.6rem;
+			height: 2.4rem;
+			line-height: 2.4rem;
+			background: $color-link;
+			border: none;
+			border-radius: 3px;
+			text-align: center;
+			margin-left: 8px;
+			font-size: 16px;
+			color: white;
+			padding: 0 !important;
+
+			&:hover {
+				background: $color-link-hover;
+			}
+
+		}
 
 		@include media-breakpoint-only(lg) {
-			right: 240px;
+			right: 235px;
 		}
 
 		@include media-breakpoint-down(md) {
 			font-size: 1.9rem;
-			right: 160px;
+			right: 155px;
 			bottom: auto;
-			top: 11px;
+			top: 7px;
+
+			button {
+				height: 2.2rem;
+				line-height: 2.2rem;
+			}
+
 		}
 
 		@include media-breakpoint-down(xs) {

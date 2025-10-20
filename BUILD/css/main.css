@@ -306,26 +306,53 @@ section::after {
 }
 .header .header-phone {
   position: absolute;
+  display: flex;
+  align-items: center;
   z-index: 9999;
   bottom: 7px;
   right: 315px;
+}
+.header .header-phone a {
+  display: block;
   color: black;
   font-size: 2.1rem;
   text-decoration: none;
   white-space: nowrap;
   font-family: "OpenSans Light", Arial, Helvetica, sans-serif;
 }
+.header .header-phone button {
+  position: relative;
+  top: -1px;
+  width: 3.6rem;
+  height: 2.4rem;
+  line-height: 2.4rem;
+  background: #3e72aa;
+  border: none;
+  border-radius: 3px;
+  text-align: center;
+  margin-left: 8px;
+  font-size: 16px;
+  color: white;
+  padding: 0 !important;
+}
+.header .header-phone button:hover {
+  background: #96004b;
+}
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .header .header-phone {
-    right: 240px;
+    right: 235px;
   }
 }
 @media (max-width: 991.98px) {
   .header .header-phone {
     font-size: 1.9rem;
-    right: 160px;
+    right: 155px;
     bottom: auto;
-    top: 11px;
+    top: 7px;
+  }
+  .header .header-phone button {
+    height: 2.2rem;
+    line-height: 2.2rem;
   }
 }
 @media (max-width: 575.98px) {
@@ -680,18 +707,36 @@ section::after {
 }
 .navbar-custom .navbar-phone {
   display: none;
+}
+@media (max-width: 575.98px) {
+  .navbar-custom .navbar-phone {
+    display: flex;
+    align-items: center;
+  }
+}
+.navbar-custom .navbar-phone a {
   font-size: 2.1rem;
   margin-bottom: 1.5rem;
   font-family: "OpenSans Light", Arial, Helvetica, sans-serif;
 }
-.navbar-custom .navbar-phone span {
+.navbar-custom .navbar-phone a span {
   font-size: 1.2rem;
   color: #999999;
 }
-@media (max-width: 575.98px) {
-  .navbar-custom .navbar-phone {
-    display: block;
-  }
+.navbar-custom .navbar-phone button {
+  position: relative;
+  top: -1px;
+  width: 3.6rem;
+  height: 2.4rem;
+  line-height: 2.4rem;
+  background: #3e72aa;
+  border: none;
+  border-radius: 3px;
+  text-align: center;
+  margin-left: 8px;
+  font-size: 16px;
+  color: white;
+  padding: 0 !important;
 }
 .navbar-custom .nav-btn_search,
 .navbar-custom .nav-btn_cart {
@@ -839,7 +884,7 @@ section::after {
   }
   .navbar-custom .nav-btn_search {
     position: relative;
-    top: -0.6rem;
+    top: -0.4rem;
     display: inline-block;
     border: none;
     background: none;
@@ -850,7 +895,7 @@ section::after {
   }
   .navbar-custom .nav-btn_cart {
     position: relative;
-    top: -0.6rem;
+    top: -0.4rem;
     display: inline-block;
     color: black;
     font-size: 1.8rem;
@@ -1184,17 +1229,12 @@ section::after {
 }
 
 .bar-bottom {
-  display: none;
+  display: flex;
+  padding: 0;
   height: 3.3rem;
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.75);
   font-size: 1.2rem;
   color: #333333;
-}
-@media (max-width: 991.98px) {
-  .bar-bottom {
-    display: flex;
-    padding: 0;
-  }
 }
 .bar-bottom .container {
   display: flex;
@@ -1203,10 +1243,79 @@ section::after {
   align-items: center;
 }
 
-.bar-bottom-l__phone {
+.bar-bottom-l {
+  display: flex;
+  align-items: center;
+  margin-right: 1rem;
+}
+@media (max-width: 575.98px) {
+  .bar-bottom-l {
+    margin-right: 0.5rem;
+  }
+}
+.bar-bottom-l a {
   font-family: "OpenSans Light", Arial, Helvetica, sans-serif;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   white-space: nowrap;
+}
+@media (max-width: 575.98px) {
+  .bar-bottom-l a {
+    font-size: 1.6rem;
+  }
+}
+.bar-bottom-l button {
+  position: relative;
+  top: -1px;
+  width: 3rem;
+  height: 2rem;
+  line-height: 2rem;
+  background: #666666;
+  border: none;
+  border-radius: 3px;
+  text-align: center;
+  margin-left: 8px;
+  font-size: 14px;
+  color: white;
+  padding: 0 !important;
+}
+.bar-bottom-l button:hover {
+  background: #96004b;
+}
+
+.bar-bottom-m {
+  display: flex;
+  align-items: center;
+  margin: 0 1rem;
+}
+@media (max-width: 991.98px) {
+  .bar-bottom-m {
+    margin: 0;
+  }
+  .bar-bottom-m span {
+    display: none;
+  }
+}
+.bar-bottom-m i {
+  margin-right: 0.2rem;
+}
+.bar-bottom-m a {
+  display: block;
+  padding: 0 1rem;
+  border-left: 1px dotted #666666;
+  color: #333333;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (max-width: 991.98px) {
+  .bar-bottom-m a {
+    padding: 0 0.5rem;
+  }
+}
+.bar-bottom-m a:last-child {
+  border-right: 1px dotted #666666;
+}
+.bar-bottom-m a:hover {
+  color: #96004b;
 }
 
 .bar-bottom-r {
@@ -1215,8 +1324,14 @@ section::after {
   justify-content: flex-end;
 }
 
+.bar-bottom-l__socicons {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: space-between;
+}
 .bar-bottom-l__socicons a {
-  display: inline-block;
+  display: block;
   text-decoration: none;
   color: #666666;
   line-height: 1;
@@ -1230,7 +1345,7 @@ section::after {
 }
 .modal-dialog .modal-header {
   position: relative;
-  padding: 0.5rem 3rem;
+  padding: 1rem 3rem;
   margin: 0;
   color: #333333;
   border-color: transparent;
@@ -1249,11 +1364,12 @@ section::after {
 }
 .modal-dialog .modal-header button.close {
   position: absolute;
-  top: -0.9rem;
-  right: 0.5rem;
+  top: 0.1rem;
+  right: 1rem;
   color: black;
-  font-size: 5rem;
-  font-weight: lighter;
+  font-size: 4rem;
+  font-weight: 100;
+  text-shadow: none;
 }
 .modal-dialog .modal-body {
   padding: 1.5rem 3rem;
@@ -1270,6 +1386,9 @@ section::after {
     padding: 0.5rem 1.5rem;
     max-height: initial;
   }
+}
+.modal-dialog .b--btn {
+  margin-top: 1.5rem;
 }
 
 #modal_region {
@@ -1465,6 +1584,18 @@ section::after {
 }
 #modal_delivery .install-plane .install-plane__plane ul {
   margin-bottom: 3rem;
+}
+
+#modal_call .modal-body {
+  padding: 1.5rem 3rem 3rem 3rem;
+}
+@media (max-width: 575.98px) {
+  #modal_call .modal-body {
+    padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+    max-height: initial;
+    width: 100%;
+    margin: 0;
+  }
 }
 
 .modal-dialog .modal-content {
@@ -1473,7 +1604,7 @@ section::after {
 }
 .modal-dialog .modal-header {
   position: relative;
-  padding: 0.5rem 3rem;
+  padding: 1rem 3rem;
   margin: 0;
   color: #333333;
   border-color: transparent;
@@ -1492,11 +1623,12 @@ section::after {
 }
 .modal-dialog .modal-header button.close {
   position: absolute;
-  top: -0.9rem;
-  right: 0.5rem;
+  top: 0.1rem;
+  right: 1rem;
   color: black;
-  font-size: 5rem;
-  font-weight: lighter;
+  font-size: 4rem;
+  font-weight: 100;
+  text-shadow: none;
 }
 .modal-dialog .modal-body {
   padding: 1.5rem 3rem;
@@ -1513,6 +1645,9 @@ section::after {
     padding: 0.5rem 1.5rem;
     max-height: initial;
   }
+}
+.modal-dialog .b--btn {
+  margin-top: 1.5rem;
 }
 
 #modal_region {
@@ -1708,6 +1843,18 @@ section::after {
 }
 #modal_delivery .install-plane .install-plane__plane ul {
   margin-bottom: 3rem;
+}
+
+#modal_call .modal-body {
+  padding: 1.5rem 3rem 3rem 3rem;
+}
+@media (max-width: 575.98px) {
+  #modal_call .modal-body {
+    padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+    max-height: initial;
+    width: 100%;
+    margin: 0;
+  }
 }
 
 .policyinfo {
