@@ -36,6 +36,11 @@
   font-weight: bold;
   font-style: italic;
 }
+@font-face {
+  font-family: "Kaushan Script";
+  src: url("../fonts/KaushanScript-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
 @media (max-width: 575.98px) {
   HTML {
     font-size: 10px;
